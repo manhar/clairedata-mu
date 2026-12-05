@@ -16,6 +16,7 @@
       --navy-light: #13294b;
       --teal: #0e7490;
       --teal-bright: #0284c7;
+      --sky: #38bdf8;
       --ice: #e0f2fe;
       --bg-light: #f8fafc;
       --bg-warm: #f1f5f9;
@@ -39,6 +40,11 @@
     a {
       color: inherit;
       text-decoration: none;
+    }
+
+    section[id],
+    div[id] {
+      scroll-margin-top: 84px;
     }
 
     /* Header */
@@ -69,7 +75,7 @@
     }
 
     .brand-logo span {
-      color: #38bdf8;
+      color: var(--sky);
     }
 
     nav {
@@ -83,10 +89,11 @@
       font-size: 0.92rem;
       font-weight: 500;
       color: #cbd5e1;
+      transition: color 0.15s ease, background-color 0.15s ease;
     }
 
     nav a:hover {
-      color: #38bdf8;
+      color: var(--sky);
     }
 
     .nav-cta {
@@ -113,7 +120,7 @@
       max-width: 1120px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: 1.2fr 0.8fr;
       gap: 44px;
       align-items: center;
     }
@@ -154,36 +161,53 @@
     }
 
     .btn-primary {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       padding: 13px 22px;
       border-radius: 8px;
-      background-color: #38bdf8;
+      background-color: var(--sky);
       color: #061322;
       font-weight: 700;
       font-size: 0.98rem;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #7dd3fc;
     }
 
     .btn-secondary {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       padding: 13px 22px;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.28);
       color: var(--white);
       font-weight: 600;
       font-size: 0.98rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--sky);
+      background-color: rgba(255, 255, 255, 0.06);
     }
 
     .hero-card {
-      background-color: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 14px;
-      padding: 26px;
+      padding: 28px;
     }
 
     .hero-card h2 {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       margin-bottom: 14px;
-      color: #ffffff;
+      color: var(--white);
     }
 
     .hero-card ul {
@@ -192,6 +216,7 @@
       gap: 12px;
       color: #e2e8f0;
       font-size: 0.95rem;
+      margin-bottom: 22px;
     }
 
     .hero-card li {
@@ -201,10 +226,21 @@
 
     .hero-card li::before {
       content: "•";
-      color: #38bdf8;
+      color: var(--sky);
       position: absolute;
       left: 0;
       font-weight: 700;
+    }
+
+    .card-link {
+      display: inline-block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+
+    .card-link:hover {
+      color: var(--white);
     }
 
     /* Sections */
@@ -261,23 +297,51 @@
       border-bottom: 1px solid var(--border);
     }
 
-    /* Contact */
-    .contact-box {
+    /* Lead Form Section */
+    .intake-box {
       background-color: var(--navy);
       color: var(--white);
       border-radius: 16px;
       padding: 40px;
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
       align-items: center;
-      justify-content: space-between;
-      gap: 24px;
     }
 
-    .contact-box p {
+    .intake-box h2 {
+      font-size: 1.85rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .intake-box p {
       color: #cbd5e1;
-      max-width: 580px;
-      margin-top: 8px;
+      margin-bottom: 16px;
+    }
+
+    .intake-meta {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      color: #e2e8f0;
+      font-size: 0.94rem;
+    }
+
+    .intake-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .intake-note {
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    .intake-note a {
+      color: #7dd3fc;
+      text-decoration: underline;
     }
 
     footer {
@@ -291,12 +355,17 @@
 
     @media (max-width: 860px) {
       .hero-inner,
-      .grid-3 {
+      .grid-3,
+      .intake-box {
         grid-template-columns: 1fr;
       }
 
       h1 {
         font-size: 2.1rem;
+      }
+
+      .intake-box {
+        padding: 28px 24px;
       }
     }
   </style>
@@ -305,10 +374,10 @@
   <header>
     <div class="nav-inner">
       <a href="#top" class="brand-logo">Claire<span>Data</span></a>
-      <nav>
+      <nav aria-label="Primary Navigation">
         <a href="#pillars">Capabilities</a>
         <a href="#mauritius">Mauritius</a>
-        <a href="#contact" class="nav-cta">Get in Touch</a>
+        <a href="#assessment" class="nav-cta">Visibility Check</a>
       </nav>
     </div>
   </header>
@@ -317,7 +386,7 @@
     <section class="hero">
       <div class="hero-inner">
         <div>
-          <span class="eyebrow">Mauritius • Enterprise Data Foundations</span>
+          <span class="eyebrow">Mauritius &bull; SME Data Foundations</span>
           <h1>Data Governance, Catalog &amp; Lineage Built for Trust</h1>
           <p>
             ClaireData helps organizations in Mauritius bring clarity, accountability, and confidence
@@ -325,10 +394,126 @@
             it flows across systems.
           </p>
           <div class="btn-row">
-            <a href="#pillars" class="btn-primary">Explore Capabilities</a>
-            <a href="#contact" class="btn-secondary">Start a Conversation</a>
+            <a href="#assessment" class="btn-primary">Take the 5-Min Check</a>
+            <a href="#pillars" class="btn-secondary">Explore Capabilities</a>
           </div>
         </div>
 
         <aside class="hero-card">
-          <h2>Why
+          <h2>Why Trustworthy Data Matters</h2>
+          <ul>
+            <li>Clear ownership and stewardship across business and technical domains</li>
+            <li>Searchable definitions and business context in a shared data catalog</li>
+            <li>End-to-end lineage to trace metrics back to authoritative sources</li>
+          </ul>
+          <a href="#mauritius" class="card-link">See how it fits Mauritius SMEs &rarr;</a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="pillars">
+      <div class="container">
+        <h2 class="section-title">Core Capabilities</h2>
+        <p class="section-subtitle">
+          Practical foundations that turn fragmented datasets into reliable, well-understood assets.
+        </p>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Data Governance</h3>
+            <p>
+              Establish clear data policies, stewardship roles, quality standards, and access
+              accountability aligned with regulatory and operational needs.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Data Catalog</h3>
+            <p>
+              Create a single place to discover datasets, standardize business glossaries, and
+              document schemas so analysts and engineers work from shared definitions.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Data Lineage</h3>
+            <p>
+              Map transformations from source systems to reports and dashboards so teams can assess
+              impact before making changes and audit reporting accuracy.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="mauritius" class="band-warm">
+      <div class="container">
+        <h2 class="section-title">Tailored for Organizations in Mauritius</h2>
+        <p class="section-subtitle">
+          Supporting financial services, enterprises, and regional teams operating out of Mauritius
+          with pragmatic, right-sized data practices.
+        </p>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Audit &amp; Compliance Readiness</h3>
+            <p>
+              Maintain clear traceability and policy alignment without slowing down day-to-day
+              analytics and reporting workflows.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Faster Self-Service</h3>
+            <p>
+              Reduce guesswork when locating data and interpreting metrics by pairing catalog
+              metadata with visible lineage.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Incremental Adoption</h3>
+            <p>
+              Start with high-priority reporting and critical data domains, then expand governance
+              and catalog coverage step by step.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="assessment">
+      <div class="container">
+        <div class="intake-box">
+          <div>
+            <h2>Quick Data Governance &amp; Visibility Check</h2>
+            <p>
+              Share a few details about your data domains, current stack, and priorities in under
+              5 minutes so we can tailor practical next steps for your organization.
+            </p>
+            <ul class="intake-meta">
+              <li>&#10003; Covers data domains, stack, lineage/catalog needs, and DPA 2017 readiness</li>
+              <li>&#10003; Responses log directly to ClaireData's discovery tracker</li>
+            </ul>
+          </div>
+
+          <div class="intake-actions">
+            <a
+              href="https://forms.gle/4XWZpoEvSV3Wpkp28"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              Open Business Insight Form &rarr;
+            </a>
+            <p class="intake-note">
+              Prefer email instead? Reach out at
+              <a href="mailto:contact@clairedata.mu">contact@clairedata.mu</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 ClaireData. Data Governance, Catalog &amp; Lineage in Mauritius.
+    </div>
+  </footer>
+</body>
+</html>

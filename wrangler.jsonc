@@ -1,1 +1,7 @@
-{"name": "clairedata-mu", "compatibility_date": "2026-12-01", "assets": {"directory": "./public"}}
+{
+"name": "clairedata-mu", 
+"compatibility_date": "2026-12-01", 
+"assets": {
+          "directory": "./public"
+          }
+}

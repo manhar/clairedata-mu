@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a192f" />
   <title>ClaireData | Data Governance, Catalog &amp; Lineage in Mauritius</title>
   <style>
     *, *::before, *::after {
@@ -17,6 +18,7 @@
       --teal: #0e7490;
       --teal-bright: #0284c7;
       --sky: #38bdf8;
+      --sky-hover: #7dd3fc;
       --ice: #e0f2fe;
       --bg-light: #f8fafc;
       --bg-warm: #f1f5f9;
@@ -28,13 +30,16 @@
 
     html {
       scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-light);
       color: var(--ink);
-      line-height: 1.6;
+      font-size: 1rem;
+      line-height: 1.65;
+      overflow-x: hidden;
     }
 
     a {
@@ -44,7 +49,12 @@
 
     section[id],
     div[id] {
-      scroll-margin-top: 84px;
+      scroll-margin-top: 88px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--sky);
+      outline-offset: 2px;
     }
 
     /* Header */
@@ -52,26 +62,28 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background-color: rgba(10, 25, 47, 0.96);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background-color: rgba(10, 25, 47, 0.97);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--white);
     }
 
     .nav-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
     }
 
     .brand-logo {
       font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: var(--white);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .brand-logo span {
@@ -81,14 +93,16 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     nav a {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 500;
-      color: #cbd5e1;
+      color: #e2e8f0;
+      padding: 6px 2px;
       transition: color 0.15s ease, background-color 0.15s ease;
     }
 
@@ -97,11 +111,14 @@
     }
 
     .nav-cta {
-      padding: 9px 16px;
+      padding: 10px 16px;
       border-radius: 8px;
       background-color: var(--teal-bright);
       color: var(--white);
       font-weight: 600;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
     }
 
     .nav-cta:hover {
@@ -113,7 +130,7 @@
     .hero {
       background: linear-gradient(145deg, var(--navy) 0%, #102a4e 58%, #0e4a63 100%);
       color: var(--white);
-      padding: 84px 24px;
+      padding: 76px 20px;
     }
 
     .hero-inner {
@@ -121,7 +138,7 @@
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
-      gap: 44px;
+      gap: 40px;
       align-items: center;
     }
 
@@ -131,32 +148,32 @@
       border-radius: 999px;
       background-color: rgba(56, 189, 248, 0.16);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7dd3fc;
-      font-size: 0.82rem;
+      color: #bae6fd;
+      font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     h1 {
-      font-size: 2.75rem;
+      font-size: 2.65rem;
       line-height: 1.15;
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero p {
-      font-size: 1.12rem;
-      color: #cbd5e1;
-      margin-bottom: 30px;
+      font-size: 1.08rem;
+      color: #e2e8f0;
+      margin-bottom: 28px;
       max-width: 600px;
     }
 
     .btn-row {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -164,48 +181,56 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 13px 22px;
-      border-radius: 8px;
+      min-height: 46px;
+      padding: 12px 22px;
+      border-radius: 10px;
       background-color: var(--sky);
       color: #061322;
       font-weight: 700;
       font-size: 0.98rem;
       border: none;
       cursor: pointer;
-      transition: background-color 0.15s ease;
+      text-align: center;
+      transition: background-color 0.15s ease, transform 0.12s ease;
     }
 
     .btn-primary:hover {
-      background-color: #7dd3fc;
+      background-color: var(--sky-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
     }
 
     .btn-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 13px 22px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      min-height: 46px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
       color: var(--white);
       font-weight: 600;
       font-size: 0.98rem;
+      text-align: center;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .btn-secondary:hover {
       border-color: var(--sky);
-      background-color: rgba(255, 255, 255, 0.06);
+      background-color: rgba(255, 255, 255, 0.08);
     }
 
     .hero-card {
       background-color: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 14px;
-      padding: 28px;
+      padding: 26px;
     }
 
     .hero-card h2 {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       margin-bottom: 14px;
       color: var(--white);
     }
@@ -214,9 +239,9 @@
       list-style: none;
       display: grid;
       gap: 12px;
-      color: #e2e8f0;
-      font-size: 0.95rem;
-      margin-bottom: 22px;
+      color: #f1f5f9;
+      font-size: 0.96rem;
+      margin-bottom: 20px;
     }
 
     .hero-card li {
@@ -233,10 +258,12 @@
     }
 
     .card-link {
-      display: inline-block;
-      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      font-size: 0.95rem;
       font-weight: 700;
-      color: #7dd3fc;
+      color: #bae6fd;
     }
 
     .card-link:hover {
@@ -245,7 +272,7 @@
 
     /* Sections */
     section {
-      padding: 72px 24px;
+      padding: 68px 20px;
     }
 
     .container {
@@ -254,41 +281,42 @@
     }
 
     .section-title {
-      font-size: 2rem;
+      font-size: 1.95rem;
       font-weight: 800;
       color: var(--navy);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      line-height: 1.2;
     }
 
     .section-subtitle {
       color: var(--muted);
       max-width: 680px;
-      margin-bottom: 40px;
-      font-size: 1.05rem;
+      margin-bottom: 36px;
+      font-size: 1.03rem;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 22px;
     }
 
     .card {
       background-color: var(--white);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 28px;
+      padding: 24px;
     }
 
     .card h3 {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       color: var(--navy);
       margin-bottom: 10px;
     }
 
     .card p {
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.98rem;
     }
 
     .band-warm {
@@ -302,30 +330,31 @@
       background-color: var(--navy);
       color: var(--white);
       border-radius: 16px;
-      padding: 40px;
+      padding: 36px;
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
-      gap: 32px;
+      gap: 28px;
       align-items: center;
     }
 
     .intake-box h2 {
-      font-size: 1.85rem;
+      font-size: 1.8rem;
       line-height: 1.2;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .intake-box p {
-      color: #cbd5e1;
+      color: #e2e8f0;
       margin-bottom: 16px;
+      font-size: 1rem;
     }
 
     .intake-meta {
       list-style: none;
       display: grid;
       gap: 8px;
-      color: #e2e8f0;
-      font-size: 0.94rem;
+      color: #f1f5f9;
+      font-size: 0.96rem;
     }
 
     .intake-actions {
@@ -335,12 +364,13 @@
     }
 
     .intake-note {
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       color: #cbd5e1;
+      line-height: 1.5;
     }
 
     .intake-note a {
-      color: #7dd3fc;
+      color: #bae6fd;
       text-decoration: underline;
     }
 
@@ -348,24 +378,95 @@
       background-color: var(--navy);
       color: #cbd5e1;
       text-align: center;
-      padding: 28px 24px;
+      padding: 28px 20px calc(28px + env(safe-area-inset-bottom));
       font-size: 0.9rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
+    /* Mobile-native layout */
     @media (max-width: 860px) {
+      .nav-inner {
+        padding: 12px 16px;
+        gap: 10px;
+      }
+
+      .brand-logo {
+        font-size: 1.12rem;
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      nav a {
+        font-size: 0.86rem;
+        padding: 4px 2px;
+      }
+
+      .nav-cta {
+        padding: 8px 12px;
+        min-height: 36px;
+        border-radius: 7px;
+      }
+
+      .hero {
+        padding: 48px 16px;
+      }
+
       .hero-inner,
       .grid-3,
       .intake-box {
         grid-template-columns: 1fr;
+        gap: 20px;
       }
 
       h1 {
-        font-size: 2.1rem;
+        font-size: 2rem;
+        line-height: 1.18;
+      }
+
+      .hero p {
+        font-size: 1rem;
+        margin-bottom: 22px;
+      }
+
+      .btn-row {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .btn-row .btn-primary,
+      .btn-row .btn-secondary,
+      .intake-actions .btn-primary {
+        width: 100%;
+      }
+
+      .hero-card,
+      .card {
+        padding: 20px;
+        border-radius: 12px;
+      }
+
+      section {
+        padding: 48px 16px;
+      }
+
+      .section-title {
+        font-size: 1.6rem;
+      }
+
+      .section-subtitle {
+        margin-bottom: 24px;
+        font-size: 0.98rem;
       }
 
       .intake-box {
-        padding: 28px 24px;
+        padding: 24px 18px;
+        border-radius: 14px;
+      }
+
+      .intake-box h2 {
+        font-size: 1.45rem;
       }
     }
   </style>
@@ -378,7 +479,7 @@
         <a href="#pillars">Capabilities</a>
         <a href="#mauritius">Mauritius</a>
         <a href="#dpa-promo">DPA 2017</a>
-        <a href="#assessment" class="nav-cta">Visibility Check</a>
+        <a href="#assessment" class="nav-cta">Check</a>
       </nav>
     </div>
   </header>
@@ -391,7 +492,7 @@
           <h1>Data Governance, Catalog &amp; Lineage Built for Trust</h1>
           <p>
             ClaireData helps organizations in Mauritius bring clarity, accountability, and confidence
-            to their data estates—so teams know where data comes from, how it is defined, and how
+            to their data estates - so teams know where data comes from, how it is defined, and how
             it flows across systems.
           </p>
           <div class="btn-row">
@@ -425,4 +526,126 @@
               Establish clear data policies, stewardship roles, quality standards, and access
               accountability aligned with regulatory and operational needs.
             </p>
-          </article
+          </article>
+          <article class="card">
+            <h3>Data Catalog</h3>
+            <p>
+              Create a single place to discover datasets, standardize business glossaries, and
+              document schemas so analysts and engineers work from shared definitions.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Data Lineage</h3>
+            <p>
+              Map transformations from source systems to reports and dashboards so teams can assess
+              impact before making changes and audit reporting accuracy.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="mauritius" class="band-warm">
+      <div class="container">
+        <h2 class="section-title">Tailored for Organizations in Mauritius</h2>
+        <p class="section-subtitle">
+          Supporting financial services, enterprises, and regional teams operating out of Mauritius
+          with pragmatic, right-sized data practices.
+        </p>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Audit &amp; Compliance Readiness</h3>
+            <p>
+              Maintain clear traceability and policy alignment without slowing down day-to-day
+              analytics and reporting workflows.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Faster Self-Service</h3>
+            <p>
+              Reduce guesswork when locating data and interpreting metrics by pairing catalog
+              metadata with visible lineage.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Incremental Adoption</h3>
+            <p>
+              Start with high-priority reporting and critical data domains, then expand governance
+              and catalog coverage step by step.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="dpa-promo">
+      <div class="container">
+        <div class="intake-box">
+          <div>
+            <span class="eyebrow">Mauritius DPA 2017 &bull; DPO Readiness</span>
+            <h2>Registered with the DPO &amp; Ready for 2027?</h2>
+            <p>
+              Companies in Mauritius handling personal data must be registered with the Data
+              Protection Office and have a designated Data Protection Officer (DPO) in place,
+              with binding DPO rules taking effect on 1 January 2027. ClaireData helps SMEs
+              catalog data assets and trace lineage - while keeping raw data on-site.
+            </p>
+            <ul class="intake-meta">
+              <li>&#10003; Supports DPO visibility across personal data domains and systems</li>
+              <li>&#10003; Maps data lineage before changes, audits, or reporting</li>
+              <li>&#10003; Runs processing on your site and pushes metadata to the cloud</li>
+            </ul>
+          </div>
+
+          <div class="intake-actions">
+            <a href="#assessment" class="btn-primary">Check Your Readiness &rarr;</a>
+            <p class="intake-note">
+              Questions for your team? Email
+              <a href="mailto:contact@clairedata.mu">contact@clairedata.mu</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="assessment" class="band-warm">
+      <div class="container">
+        <div class="intake-box">
+          <div>
+            <h2>Quick Data Governance &amp; Visibility Check</h2>
+            <p>
+              Share a few details about your data domains, current stack, and priorities in under
+              5 minutes so we can tailor practical next steps for your organization.
+            </p>
+            <ul class="intake-meta">
+              <li>&#10003; Covers data domains, stack, lineage/catalog needs, and DPA 2017 readiness</li>
+              <li>&#10003; Responses log directly to ClaireData's discovery tracker</li>
+            </ul>
+          </div>
+
+          <div class="intake-actions">
+            <a
+              href="https://forms.gle/4XWZpoEvSV3Wpkp28"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              Open Business Insight Form &rarr;
+            </a>
+            <p class="intake-note">
+              Prefer email instead? Reach out at
+              <a href="mailto:contact@clairedata.mu">contact@clairedata.mu</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 ClaireData. Data Governance, Catalog &amp; Lineage in Mauritius.
+    </div>
+  </footer>
+</body>
+</html>

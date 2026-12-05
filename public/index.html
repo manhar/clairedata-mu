@@ -207,19 +207,27 @@
       align-items: center;
       justify-content: center;
       min-height: 46px;
-      padding: 12px 22px;
+      padding: 12px 18px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.32);
+      background-color: transparent;
       color: var(--white);
       font-weight: 600;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
+      cursor: pointer;
       text-align: center;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     }
 
     .btn-secondary:hover {
       border-color: var(--sky);
       background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .role-btn.is-active {
+      background-color: rgba(56, 189, 248, 0.22);
+      border-color: var(--sky);
+      color: #e0f2fe;
     }
 
     .hero-card {
@@ -347,6 +355,47 @@
       color: #e2e8f0;
       margin-bottom: 16px;
       font-size: 1rem;
+    }
+
+    .role-row {
+      margin-bottom: 16px;
+    }
+
+    .role-summary {
+      margin-bottom: 18px;
+      color: #e0f2fe;
+      font-size: 0.96rem;
+    }
+
+    .checklist-group {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      color: #f1f5f9;
+      font-size: 0.96rem;
+      line-height: 1.45;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--sky);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .readiness-result {
+      font-weight: 700;
+      color: #7dd3fc;
+      margin-bottom: 0;
     }
 
     .intake-meta {
@@ -496,7 +545,7 @@
             it flows across systems.
           </p>
           <div class="btn-row">
-            <a href="#assessment" class="btn-primary">Take the 5-Min Check</a>
+            <a href="#dpa-promo" class="btn-primary">Check Your Readiness</a>
             <a href="#pillars" class="btn-secondary">Explore Capabilities</a>
           </div>
         </div>
@@ -582,25 +631,55 @@
       <div class="container">
         <div class="intake-box">
           <div>
-            <span class="eyebrow">Mauritius DPA 2017 &bull; DPO Readiness</span>
+            <span class="eyebrow">Mauritius DPA 2017 &bull; Interactive Readiness Check</span>
             <h2>Registered with the DPO &amp; Ready for 2027?</h2>
             <p>
               Companies in Mauritius handling personal data must be registered with the Data
               Protection Office and have a designated Data Protection Officer (DPO) in place,
-              with binding DPO rules taking effect on 1 January 2027. ClaireData helps SMEs
-              catalog data assets and trace lineage - while keeping raw data on-site.
+              with binding DPO rules taking effect on 1 January 2027. Pick your role and tap a
+              check below before opening the full form.
             </p>
-            <ul class="intake-meta">
-              <li>&#10003; Supports DPO visibility across personal data domains and systems</li>
-              <li>&#10003; Maps data lineage before changes, audits, or reporting</li>
-              <li>&#10003; Runs processing on your site and pushes metadata to the cloud</li>
-            </ul>
+
+            <div class="btn-row role-row" role="group" aria-label="Select your role">
+              <button type="button" class="btn-secondary role-btn is-active" data-role="dpo" aria-pressed="true">
+                DPO / Compliance
+              </button>
+              <button type="button" class="btn-secondary role-btn" data-role="tech" aria-pressed="false">
+                CTO / IT &amp; Data
+              </button>
+              <button type="button" class="btn-secondary role-btn" data-role="owner" aria-pressed="false">
+                Business Owner / MD
+              </button>
+            </div>
+
+            <p id="role-summary" class="role-summary">
+              For DPOs &amp; compliance leads: map personal data domains, track system flows, and support DPA 2017 and 1 January 2027 DPO readiness.
+            </p>
+
+            <div class="checklist-group">
+              <label class="check-item">
+                <input type="checkbox" id="chk-reg" />
+                <span>Our organization is registered with Mauritius's Data Protection Office</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="chk-dpo" />
+                <span>We have a designated Data Protection Officer (DPO) assigned</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="chk-map" />
+                <span>We know where key datasets live and how they flow (lineage)</span>
+              </label>
+            </div>
+
+            <p id="readiness-result" class="readiness-result">
+              Snapshot: Tap any box above to see your starting focus before opening the form.
+            </p>
           </div>
 
           <div class="intake-actions">
-            <a href="#assessment" class="btn-primary">Check Your Readiness &rarr;</a>
+            <a href="#assessment" class="btn-primary">Continue to Form &rarr;</a>
             <p class="intake-note">
-              Questions for your team? Email
+              Raw data stays on your site &bull; Metadata pushed to cloud &bull; Or email
               <a href="mailto:contact@clairedata.mu">contact@clairedata.mu</a>.
             </p>
           </div>
@@ -647,5 +726,54 @@
       &copy; 2026 ClaireData. Data Governance, Catalog &amp; Lineage in Mauritius.
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var roleText = {
+        dpo: "For DPOs & compliance leads: map personal data domains, track system flows, and support DPA 2017 and 1 January 2027 DPO readiness.",
+        tech: "For CTOs & IT leads: run metadata and lineage extraction on your site while keeping raw business data local and pushing scoped metadata to the cloud.",
+        owner: "For business owners & MDs: get clear visibility across business data and compliance gaps in practical, SME-sized steps."
+      };
+
+      var roleButtons = document.querySelectorAll(".role-btn");
+      var roleSummary = document.getElementById("role-summary");
+      roleButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-role");
+          roleButtons.forEach(function (other) {
+            var isSelected = other === btn;
+            other.classList.toggle("is-active", isSelected);
+            other.setAttribute("aria-pressed", isSelected ? "true" : "false");
+          });
+          if (roleSummary && roleText[key]) {
+            roleSummary.textContent = roleText[key];
+          }
+        });
+      });
+
+      var chkReg = document.getElementById("chk-reg");
+      var chkDpo = document.getElementById("chk-dpo");
+      var chkMap = document.getElementById("chk-map");
+      var resultEl = document.getElementById("readiness-result");
+
+      function updateSnapshot() {
+        if (!chkReg || !chkDpo || !chkMap || !resultEl) return;
+        var missing = [];
+        if (!chkReg.checked) missing.push("DPO Office registration");
+        if (!chkDpo.checked) missing.push("DPO designation");
+        if (!chkMap.checked) missing.push("data catalog & lineage visibility");
+
+        if (missing.length === 0) {
+          resultEl.textContent = "Strong foundation: Next step is tightening lineage tracking and governance workflows in the form.";
+        } else {
+          resultEl.textContent = "Priority focus: " + missing.join(" + ") + ". Share your setup in the form for tailored guidance.";
+        }
+      }
+
+      [chkReg, chkDpo, chkMap].forEach(function (el) {
+        if (el) el.addEventListener("change", updateSnapshot);
+      });
+    })();
+  </script>
 </body>
 </html>

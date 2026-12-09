@@ -412,9 +412,9 @@
       border-radius: 16px;
       padding: 36px;
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 28px;
-      align-items: center;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: start;
     }
 
     .intake-box h2 {
@@ -476,6 +476,7 @@
       gap: 8px;
       color: #f1f5f9;
       font-size: 0.96rem;
+      margin-bottom: 18px;
     }
 
     .intake-actions {
@@ -493,6 +494,63 @@
     .intake-note a {
       color: #bae6fd;
       text-decoration: underline;
+    }
+
+    /* Native Embedded Lead Form */
+    .lead-form {
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: rgba(10, 25, 47, 0.85);
+      color: var(--white);
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+
+    .form-control::placeholder {
+      color: #94a3b8;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .form-feedback {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background-color: rgba(56, 189, 248, 0.16);
+      border: 1px solid var(--sky);
+      color: #e0f2fe;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .form-feedback.is-visible {
+      display: block;
     }
 
     footer {
@@ -559,7 +617,8 @@
 
       .btn-row .btn-primary,
       .btn-row .btn-secondary,
-      .intake-actions .btn-primary {
+      .intake-actions .btn-primary,
+      .intake-actions .btn-secondary {
         width: 100%;
       }
 
@@ -602,7 +661,7 @@
         <a href="#capabilities">Capabilities</a>
         <a href="#engagement">Engagement</a>
         <a href="#dpa-promo">2027 Check</a>
-        <a href="#assessment" class="nav-cta">Request Walkthrough</a>
+        <a href="#assessment" class="nav-cta">Walkthrough</a>
       </nav>
     </div>
   </header>
@@ -627,4 +686,405 @@
         <aside class="hero-card">
           <h2>Built for Mauritian Risk, DPO &amp; Data Leaders</h2>
           <ul>
-            <li><strong>
+            <li><strong>Zero Raw Data Exposure:</strong> Extraction runs inside your perimeter; only structural metadata leaves</li>
+            <li><strong>Regulator-Ready Evidence:</strong> Trace BoM, FSC &amp; IFRS 17 figures from core databases to Power BI</li>
+            <li><strong>Fully Managed Operations:</strong> We configure and maintain your catalog—no specialist team required</li>
+          </ul>
+          <a href="#engagement" class="card-link">Explore our 2-Week Lineage Health Check &rarr;</a>
+        </aside>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="trust-strip-inner">
+        <div class="trust-item"><span class="trust-dot">&#9632;</span> 20+ Years European Banking &amp; Enterprise Governance Pedigree</div>
+        <div class="trust-item"><span class="trust-dot">&#9632;</span> Mauritius DPA 2017, BoM &amp; FSC Aligned</div>
+        <div class="trust-item"><span class="trust-dot">&#9632;</span> Native SQL Server, Oracle, Teradata &amp; Power BI Lineage</div>
+      </div>
+    </div>
+
+    <section id="regulatory">
+      <div class="container">
+        <h2 class="section-title">Designed Around Mauritian Regulatory &amp; Risk Priorities</h2>
+        <p class="section-subtitle">
+          Move beyond static spreadsheets and manual IT interviews with continuous, auditable
+          visibility across your critical systems.
+        </p>
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <span class="card-tag">Data Protection Act 2017</span>
+              <h3>Living RoPA &amp; 2027 DPO Readiness</h3>
+              <p>
+                With binding DPO rules effective 1 January 2027, continuously discover customer PII
+                (NIC, account numbers, health records), track cross-border flows, and keep your
+                Record of Processing Activities audit-ready every day.
+              </p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <span class="card-tag">BoM &amp; FSC Oversight</span>
+              <h3>Defensible Regulatory Reporting</h3>
+              <p>
+                Prove exactly how prudential returns, AML/KYC metrics, cloud outsourcing boundaries,
+                and AI model inputs are calculated from core banking or policy administration systems.
+              </p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <span class="card-tag">Group &amp; Subsidiary Silos</span>
+              <h3>Unified Cross-Entity Visibility</h3>
+              <p>
+                Consolidate fragmented ERP, CRM, and Power BI definitions across banking, insurance,
+                hospitality, and retail subsidiaries without disrupting local operational teams.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities" class="band-warm">
+      <div class="container">
+        <h2 class="section-title">What We Deploy &amp; Manage For You</h2>
+        <p class="section-subtitle">
+          Enterprise-grade metadata management operated by senior practitioners—so your team gets
+          clean governance outcomes instead of another shelfware tool.
+        </p>
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <span class="card-tag">Automated Discovery</span>
+              <h3>Column-Level Data Lineage</h3>
+              <p>
+                Automatically parse SQL stored procedures, ETL jobs, and Power BI semantic models to
+                visualize end-to-end impact before schema changes break executive reports.
+              </p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <span class="card-tag">Shared Definitions</span>
+              <h3>Enterprise Data Catalog &amp; Glossary</h3>
+              <p>
+                Centralize business definitions, data owners, sensitivity classifications, and
+                quality rules so Risk, Finance, and IT speak the same language.
+              </p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <span class="card-tag">Privacy by Architecture</span>
+              <h3>On-Premise &amp; Hybrid Security</h3>
+              <p>
+                Metadata connectors execute strictly within your local firewall or private cloud.
+                Your sensitive customer records never leave your environment.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="engagement">
+      <div class="container">
+        <h2 class="section-title">Start Without a Multi-Year Transformation</h2>
+        <p class="section-subtitle">
+          A pragmatic two-step path built for Mauritian Risk Committees, DPOs, and CIOs.
+        </p>
+        <div class="grid-2">
+          <article class="card">
+            <div>
+              <span class="card-tag">Step 1 &bull; Fixed-Scope Pilot</span>
+              <h3>2-Week Regulatory Lineage &amp; PII Health Check</h3>
+              <p>
+                We connect to one high-priority regulatory report or customer domain (e.g., an FSC
+                return, BoM liquidity report, or onboarding database) and deliver an interactive
+                audit map.
+              </p>
+              <ul class="card-list">
+                <li>End-to-end SQL-to-Power BI column lineage diagram</li>
+                <li>Automated PII &amp; cross-border exposure inventory</li>
+                <li>Executive gap summary ready for your Board Risk Committee</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-tag">Step 2 &bull; Ongoing Retainer</span>
+              <h3>Managed Data Catalog &amp; Governance Service</h3>
+              <p>
+                Expand coverage incrementally across core domains while ClaireData handles platform
+                hosting, connector maintenance, lineage updates, and quarterly compliance reviews.
+              </p>
+              <ul class="card-list">
+                <li>Zero internal metadata engineering headcount required</li>
+                <li>Continuous RoPA &amp; regulatory change-impact monitoring</li>
+                <li>Direct advisory from a senior enterprise data architect</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="dpa-promo" class="band-warm">
+      <div class="container">
+        <div class="intake-box">
+          <div>
+            <span class="eyebrow">Mauritius DPA 2017 &bull; Interactive Diagnostic</span>
+            <h2>Ready for the 1 January 2027 DPO &amp; Audit Rules?</h2>
+            <p>
+              Organizations in Mauritius processing personal data face binding Data Protection
+              Officer rules on 1 January 2027 alongside heightened BoM and FSC scrutiny on data
+              traceability. Select your role to assess your current posture.
+            </p>
+
+            <div class="btn-row role-row" role="group" aria-label="Select your role">
+              <button type="button" class="btn-secondary role-btn is-active" data-role="dpo" aria-pressed="true">
+                DPO / Head of Risk
+              </button>
+              <button type="button" class="btn-secondary role-btn" data-role="tech" aria-pressed="false">
+                CIO / Head of Data
+              </button>
+              <button type="button" class="btn-secondary role-btn" data-role="owner" aria-pressed="false">
+                CEO / Managing Director
+              </button>
+            </div>
+
+            <p id="role-summary" class="role-summary">
+              For DPOs &amp; Risk Heads: replace static Excel RoPAs with automated PII discovery and provable cross-border lineage ahead of 1 January 2027.
+            </p>
+
+            <div class="checklist-group">
+              <label class="check-item">
+                <input type="checkbox" id="chk-reg" />
+                <span>Our DPO Office registration and designated DPO governance charter are active</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="chk-dpo" />
+                <span>Our Record of Processing Activities (RoPA) automatically updates when schemas or reports change</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="chk-map" />
+                <span>We can trace BoM, FSC, or executive Power BI figures back to source columns in minutes</span>
+              </label>
+            </div>
+
+            <p id="readiness-result" class="readiness-result">
+              Snapshot: Check the boxes that apply today to identify your immediate audit priority.
+            </p>
+          </div>
+
+          <div class="intake-actions">
+            <a href="#assessment" id="sync-to-form-btn" class="btn-primary">Continue to Walkthrough Request &rarr;</a>
+            <p class="intake-note">
+              Raw customer data never leaves your network &bull; Metadata-only architecture &bull; Direct contact:
+              <a href="mailto:contact@clairedata.mu">contact@clairedata.mu</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="assessment">
+      <div class="container">
+        <div class="intake-box">
+          <div>
+            <span class="eyebrow">Confidential Executive Intake</span>
+            <h2>Request a Live Lineage Demo or Health Check</h2>
+            <p>
+              Complete the quick request on the right (under 2 minutes) or open our full intake
+              questionnaire. We will follow up with a tailored SQL-to-Power BI lineage walkthrough.
+            </p>
+            <ul class="intake-meta">
+              <li>&#10003; Tailored to banking, insurance, telecoms, GBL management &amp; conglomerates</li>
+              <li>&#10003; NDA-ready &bull; Direct response from ClaireData's principal architect</li>
+            </ul>
+            <div class="btn-row">
+              <a
+                href="https://forms.gle/4XWZpoEvSV3Wpkp28"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary"
+              >
+                Open Full Google Form &rarr;
+              </a>
+            </div>
+          </div>
+
+          <form id="executive-intake-form" class="lead-form" novalidate>
+            <div class="form-group">
+              <label for="lead-name">Full Name &amp; Title *</label>
+              <input type="text" id="lead-name" name="name" class="form-control" placeholder="e.g. Jean-Marc Perrier, Head of Risk" required />
+            </div>
+
+            <div class="form-group">
+              <label for="lead-org">Organization *</label>
+              <input type="text" id="lead-org" name="organization" class="form-control" placeholder="e.g. Bank / Insurer / Group" required />
+            </div>
+
+            <div class="form-group">
+              <label for="lead-email">Work Email *</label>
+              <input type="email" id="lead-email" name="email" class="form-control" placeholder="name@company.mu" required />
+            </div>
+
+            <div class="form-group">
+              <label for="lead-focus">Primary Focus &amp; Stack</label>
+              <textarea id="lead-focus" name="focus" rows="3" class="form-control" placeholder="e.g. DPA 2027 RoPA automation, BoM/FSC lineage, SQL Server + Power BI"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary">Send Walkthrough Request &rarr;</button>
+
+            <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+
+            <p class="intake-note">
+              Or email directly: <a href="mailto:contact@clairedata.mu">contact@clairedata.mu</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 ClaireData. Managed Data Governance, Catalog &amp; Regulatory Lineage in Mauritius.
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var selectedRoleLabel = "DPO / Head of Risk";
+
+      var roleText = {
+        dpo: "For DPOs & Risk Heads: replace static Excel RoPAs with automated PII discovery and provable cross-border lineage ahead of 1 January 2027.",
+        tech: "For CIOs & Heads of Data: deploy lightweight metadata scanners on-premise (SQL Server, Oracle, Teradata, Power BI) while keeping all raw records inside your firewall.",
+        owner: "For CEOs & Managing Directors: gain board-level assurance over regulatory reporting accuracy and DPA compliance without hiring a dedicated governance team."
+      };
+
+      var roleButtons = document.querySelectorAll(".role-btn");
+      var roleSummary = document.getElementById("role-summary");
+
+      roleButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-role");
+          selectedRoleLabel = btn.textContent.trim();
+
+          roleButtons.forEach(function (other) {
+            var isSelected = other === btn;
+            other.classList.toggle("is-active", isSelected);
+            other.setAttribute("aria-pressed", isSelected ? "true" : "false");
+          });
+
+          if (roleSummary && roleText[key]) {
+            roleSummary.textContent = roleText[key];
+          }
+          syncDiagnosticToForm();
+        });
+      });
+
+      var chkReg = document.getElementById("chk-reg");
+      var chkDpo = document.getElementById("chk-dpo");
+      var chkMap = document.getElementById("chk-map");
+      var resultEl = document.getElementById("readiness-result");
+      var focusField = document.getElementById("lead-focus");
+
+      function getMissingItems() {
+        var missing = [];
+        if (chkReg && !chkReg.checked) missing.push("DPO charter & registration alignment");
+        if (chkDpo && !chkDpo.checked) missing.push("automated RoPA & schema-change tracking");
+        if (chkMap && !chkMap.checked) missing.push("end-to-end BoM/FSC/BI column lineage");
+        return missing;
+      }
+
+      function syncDiagnosticToForm() {
+        if (!focusField) return;
+        var missing = getMissingItems();
+        var summaryLine = "Role: " + selectedRoleLabel + ". ";
+        if (missing.length === 0) {
+          summaryLine += "Priority: Benchmark automated column-level lineage across critical reports.";
+        } else {
+          summaryLine += "Priority gaps: " + missing.join(", ") + ".";
+        }
+
+        if (!focusField.dataset.userEdited) {
+          focusField.value = summaryLine;
+        }
+      }
+
+      function updateSnapshot() {
+        if (!resultEl) return;
+        var missing = getMissingItems();
+
+        if (missing.length === 0) {
+          resultEl.textContent = "Strong governance posture: Ready to benchmark automated column-level lineage across your critical reports.";
+        } else {
+          resultEl.textContent = "Audit exposure detected: " + missing.join(" + ") + ". Ideal fit for our 2-Week Lineage & PII Health Check.";
+        }
+        syncDiagnosticToForm();
+      }
+
+      [chkReg, chkDpo, chkMap].forEach(function (el) {
+        if (el) {
+          el.addEventListener("change", updateSnapshot);
+        }
+      });
+
+      if (focusField) {
+        focusField.addEventListener("input", function () {
+          focusField.dataset.userEdited = "true";
+        });
+      }
+
+      var syncBtn = document.getElementById("sync-to-form-btn");
+      if (syncBtn) {
+        syncBtn.addEventListener("click", function () {
+          syncDiagnosticToForm();
+        });
+      }
+
+      var intakeForm = document.getElementById("executive-intake-form");
+      var feedbackEl = document.getElementById("form-feedback");
+
+      if (intakeForm && feedbackEl) {
+        intakeForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          var nameVal = document.getElementById("lead-name").value.trim();
+          var orgVal = document.getElementById("lead-org").value.trim();
+          var emailVal = document.getElementById("lead-email").value.trim();
+          var focusVal = focusField ? focusField.value.trim() : "";
+
+          if (!nameVal || !orgVal || !emailVal) {
+            feedbackEl.textContent = "Please enter your name, organization, and work email before sending.";
+            feedbackEl.classList.add("is-visible");
+            return;
+          }
+
+          var subject = encodeURIComponent("ClaireData Walkthrough Request - " + orgVal);
+          var bodyText =
+            "Name & Title: " + nameVal + "\n" +
+            "Organization: " + orgVal + "\n" +
+            "Work Email: " + emailVal + "\n" +
+            "Selected Role: " + selectedRoleLabel + "\n" +
+            "Focus & Stack: " + (focusVal || "General Regulatory Lineage & DPA 2027 Readiness");
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(bodyText).catch(function () {});
+          }
+
+          feedbackEl.innerHTML =
+            "<strong>Thank you, " + nameVal.replace(/</g, "&lt;") + ".</strong> Your request details are ready and copied to your clipboard. Opening your email client to send to <strong>contact@clairedata.mu</strong>...";
+          feedbackEl.classList.add("is-visible");
+
+          window.location.href = "mailto:contact@clairedata.mu?subject=" + subject + "&body=" + encodeURIComponent(bodyText);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0a192f" />
-  <title>ClaireData | Data Governance, Catalog &amp; Lineage in Mauritius</title>
+  <title>ClaireData | Managed Data Governance, Catalog &amp; Regulatory Lineage in Mauritius</title>
+  <meta name="description" content="Managed data governance, automated PII discovery, and end-to-end SQL-to-BI lineage for Mauritian financial institutions, insurers, telecoms, and conglomerates." />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -157,7 +158,7 @@
     }
 
     h1 {
-      font-size: 2.65rem;
+      font-size: 2.55rem;
       line-height: 1.15;
       font-weight: 800;
       letter-spacing: -0.02em;
@@ -165,10 +166,10 @@
     }
 
     .hero p {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       color: #e2e8f0;
       margin-bottom: 28px;
-      max-width: 600px;
+      max-width: 610px;
     }
 
     .btn-row {
@@ -238,7 +239,7 @@
     }
 
     .hero-card h2 {
-      font-size: 1.18rem;
+      font-size: 1.16rem;
       margin-bottom: 14px;
       color: var(--white);
     }
@@ -248,7 +249,7 @@
       display: grid;
       gap: 12px;
       color: #f1f5f9;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       margin-bottom: 20px;
     }
 
@@ -278,6 +279,36 @@
       color: var(--white);
     }
 
+    /* Trust / Pedigree Strip */
+    .trust-strip {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px;
+    }
+
+    .trust-strip-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px 28px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy-light);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .trust-dot {
+      color: var(--teal-bright);
+      font-weight: 800;
+    }
+
     /* Sections */
     section {
       padding: 68px 20px;
@@ -298,7 +329,7 @@
 
     .section-subtitle {
       color: var(--muted);
-      max-width: 680px;
+      max-width: 720px;
       margin-bottom: 36px;
       font-size: 1.03rem;
     }
@@ -309,11 +340,30 @@
       gap: 22px;
     }
 
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
     .card {
       background-color: var(--white);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 24px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal);
+      margin-bottom: 8px;
     }
 
     .card h3 {
@@ -324,7 +374,29 @@
 
     .card p {
       color: var(--muted);
-      font-size: 0.98rem;
+      font-size: 0.97rem;
+    }
+
+    .card-list {
+      list-style: none;
+      margin-top: 16px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.93rem;
+      color: var(--ink);
+    }
+
+    .card-list li {
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .card-list li::before {
+      content: "\2713";
+      color: var(--teal-bright);
+      font-weight: 700;
+      position: absolute;
+      left: 0;
     }
 
     .band-warm {
@@ -464,13 +536,14 @@
 
       .hero-inner,
       .grid-3,
+      .grid-2,
       .intake-box {
         grid-template-columns: 1fr;
         gap: 20px;
       }
 
       h1 {
-        font-size: 2rem;
+        font-size: 1.95rem;
         line-height: 1.18;
       }
 
@@ -525,10 +598,11 @@
     <div class="nav-inner">
       <a href="#top" class="brand-logo">Claire<span>Data</span></a>
       <nav aria-label="Primary Navigation">
-        <a href="#pillars">Capabilities</a>
-        <a href="#mauritius">Mauritius</a>
-        <a href="#dpa-promo">DPA 2017</a>
-        <a href="#assessment" class="nav-cta">Check</a>
+        <a href="#regulatory">Compliance</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#engagement">Engagement</a>
+        <a href="#dpa-promo">2027 Check</a>
+        <a href="#assessment" class="nav-cta">Request Walkthrough</a>
       </nav>
     </div>
   </header>
@@ -537,243 +611,20 @@
     <section class="hero">
       <div class="hero-inner">
         <div>
-          <span class="eyebrow">Mauritius &bull; SME Data Foundations</span>
-          <h1>Data Governance, Catalog &amp; Lineage Built for Trust</h1>
+          <span class="eyebrow">Mauritius &bull; Managed Data Governance &amp; Regulatory Lineage</span>
+          <h1>Audit-Ready Data Lineage &amp; DPA Compliance—Without Adding Headcount</h1>
           <p>
-            ClaireData helps organizations in Mauritius bring clarity, accountability, and confidence
-            to their data estates - so teams know where data comes from, how it is defined, and how
-            it flows across systems.
+            ClaireData helps Mauritian banks, insurers, telecoms, management companies, and
+            conglomerates replace fragile Excel data maps with automated PII discovery and
+            end-to-end SQL-to-BI lineage—delivered as a turnkey managed service.
           </p>
           <div class="btn-row">
-            <a href="#dpa-promo" class="btn-primary">Check Your Readiness</a>
-            <a href="#pillars" class="btn-secondary">Explore Capabilities</a>
+            <a href="#assessment" class="btn-primary">Book a 15-Min Lineage Walkthrough</a>
+            <a href="#dpa-promo" class="btn-secondary">Check 2027 DPO Readiness</a>
           </div>
         </div>
 
         <aside class="hero-card">
-          <h2>Why Trustworthy Data Matters</h2>
+          <h2>Built for Mauritian Risk, DPO &amp; Data Leaders</h2>
           <ul>
-            <li>Clear ownership and stewardship across business and technical domains</li>
-            <li>Searchable definitions and business context in a shared data catalog</li>
-            <li>End-to-end lineage to trace metrics back to authoritative sources</li>
-          </ul>
-          <a href="#mauritius" class="card-link">See how it fits Mauritius SMEs &rarr;</a>
-        </aside>
-      </div>
-    </section>
-
-    <section id="pillars">
-      <div class="container">
-        <h2 class="section-title">Core Capabilities</h2>
-        <p class="section-subtitle">
-          Practical foundations that turn fragmented datasets into reliable, well-understood assets.
-        </p>
-        <div class="grid-3">
-          <article class="card">
-            <h3>Data Governance</h3>
-            <p>
-              Establish clear data policies, stewardship roles, quality standards, and access
-              accountability aligned with regulatory and operational needs.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Data Catalog</h3>
-            <p>
-              Create a single place to discover datasets, standardize business glossaries, and
-              document schemas so analysts and engineers work from shared definitions.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Data Lineage</h3>
-            <p>
-              Map transformations from source systems to reports and dashboards so teams can assess
-              impact before making changes and audit reporting accuracy.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="mauritius" class="band-warm">
-      <div class="container">
-        <h2 class="section-title">Tailored for Organizations in Mauritius</h2>
-        <p class="section-subtitle">
-          Supporting financial services, enterprises, and regional teams operating out of Mauritius
-          with pragmatic, right-sized data practices.
-        </p>
-        <div class="grid-3">
-          <article class="card">
-            <h3>Audit &amp; Compliance Readiness</h3>
-            <p>
-              Maintain clear traceability and policy alignment without slowing down day-to-day
-              analytics and reporting workflows.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Faster Self-Service</h3>
-            <p>
-              Reduce guesswork when locating data and interpreting metrics by pairing catalog
-              metadata with visible lineage.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Incremental Adoption</h3>
-            <p>
-              Start with high-priority reporting and critical data domains, then expand governance
-              and catalog coverage step by step.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="dpa-promo">
-      <div class="container">
-        <div class="intake-box">
-          <div>
-            <span class="eyebrow">Mauritius DPA 2017 &bull; Interactive Readiness Check</span>
-            <h2>Registered with the DPO &amp; Ready for 2027?</h2>
-            <p>
-              Companies in Mauritius handling personal data must be registered with the Data
-              Protection Office and have a designated Data Protection Officer (DPO) in place,
-              with binding DPO rules taking effect on 1 January 2027. Pick your role and tap a
-              check below before opening the full form.
-            </p>
-
-            <div class="btn-row role-row" role="group" aria-label="Select your role">
-              <button type="button" class="btn-secondary role-btn is-active" data-role="dpo" aria-pressed="true">
-                DPO / Compliance
-              </button>
-              <button type="button" class="btn-secondary role-btn" data-role="tech" aria-pressed="false">
-                CTO / IT &amp; Data
-              </button>
-              <button type="button" class="btn-secondary role-btn" data-role="owner" aria-pressed="false">
-                Business Owner / MD
-              </button>
-            </div>
-
-            <p id="role-summary" class="role-summary">
-              For DPOs &amp; compliance leads: map personal data domains, track system flows, and support DPA 2017 and 1 January 2027 DPO readiness.
-            </p>
-
-            <div class="checklist-group">
-              <label class="check-item">
-                <input type="checkbox" id="chk-reg" />
-                <span>Our organization is registered with Mauritius's Data Protection Office</span>
-              </label>
-              <label class="check-item">
-                <input type="checkbox" id="chk-dpo" />
-                <span>We have a designated Data Protection Officer (DPO) assigned</span>
-              </label>
-              <label class="check-item">
-                <input type="checkbox" id="chk-map" />
-                <span>We know where key datasets live and how they flow (lineage)</span>
-              </label>
-            </div>
-
-            <p id="readiness-result" class="readiness-result">
-              Snapshot: Tap any box above to see your starting focus before opening the form.
-            </p>
-          </div>
-
-          <div class="intake-actions">
-            <a href="#assessment" class="btn-primary">Continue to Form &rarr;</a>
-            <p class="intake-note">
-              Raw data stays on your site &bull; Metadata pushed to cloud &bull; Or email
-              <a href="mailto:contact@clairedata.mu">contact@clairedata.mu</a>.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="assessment" class="band-warm">
-      <div class="container">
-        <div class="intake-box">
-          <div>
-            <h2>Quick Data Governance &amp; Visibility Check</h2>
-            <p>
-              Share a few details about your data domains, current stack, and priorities in under
-              5 minutes so we can tailor practical next steps for your organization.
-            </p>
-            <ul class="intake-meta">
-              <li>&#10003; Covers data domains, stack, lineage/catalog needs, and DPA 2017 readiness</li>
-              <li>&#10003; Responses log directly to ClaireData's discovery tracker</li>
-            </ul>
-          </div>
-
-          <div class="intake-actions">
-            <a
-              href="https://forms.gle/4XWZpoEvSV3Wpkp28"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-primary"
-            >
-              Open Business Insight Form &rarr;
-            </a>
-            <p class="intake-note">
-              Prefer email instead? Reach out at
-              <a href="mailto:contact@clairedata.mu">contact@clairedata.mu</a>.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      &copy; 2026 ClaireData. Data Governance, Catalog &amp; Lineage in Mauritius.
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      var roleText = {
-        dpo: "For DPOs & compliance leads: map personal data domains, track system flows, and support DPA 2017 and 1 January 2027 DPO readiness.",
-        tech: "For CTOs & IT leads: run metadata and lineage extraction on your site while keeping raw business data local and pushing scoped metadata to the cloud.",
-        owner: "For business owners & MDs: get clear visibility across business data and compliance gaps in practical, SME-sized steps."
-      };
-
-      var roleButtons = document.querySelectorAll(".role-btn");
-      var roleSummary = document.getElementById("role-summary");
-      roleButtons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var key = btn.getAttribute("data-role");
-          roleButtons.forEach(function (other) {
-            var isSelected = other === btn;
-            other.classList.toggle("is-active", isSelected);
-            other.setAttribute("aria-pressed", isSelected ? "true" : "false");
-          });
-          if (roleSummary && roleText[key]) {
-            roleSummary.textContent = roleText[key];
-          }
-        });
-      });
-
-      var chkReg = document.getElementById("chk-reg");
-      var chkDpo = document.getElementById("chk-dpo");
-      var chkMap = document.getElementById("chk-map");
-      var resultEl = document.getElementById("readiness-result");
-
-      function updateSnapshot() {
-        if (!chkReg || !chkDpo || !chkMap || !resultEl) return;
-        var missing = [];
-        if (!chkReg.checked) missing.push("DPO Office registration");
-        if (!chkDpo.checked) missing.push("DPO designation");
-        if (!chkMap.checked) missing.push("data catalog & lineage visibility");
-
-        if (missing.length === 0) {
-          resultEl.textContent = "Strong foundation: Next step is tightening lineage tracking and governance workflows in the form.";
-        } else {
-          resultEl.textContent = "Priority focus: " + missing.join(" + ") + ". Share your setup in the form for tailored guidance.";
-        }
-      }
-
-      [chkReg, chkDpo, chkMap].forEach(function (el) {
-        if (el) el.addEventListener("change", updateSnapshot);
-      });
-    })();
-  </script>
-</body>
-</html>
+            <li><strong>
